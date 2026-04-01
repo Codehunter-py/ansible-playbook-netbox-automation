@@ -1,0 +1,29 @@
+---
+- name: Create virtual machines in NetBox
+  netbox.netbox.netbox_virtual_machine:
+    netbox_url: "{{ netbox_url }}"
+    netbox_token: "{{ token }}"
+    validate_certs: false
+    state: present
+    data:
+      name: "{{ item.name }}"
+      cluster: "{{ item.dc }}"
+      site: "{{ item.dc }}"
+      tenant: "{{ item.tenant }}"
+      virtual_machine_role: "{{ item.virtual_machine_role }}"
+      platform: "{{ item.platform }}"
+      vcpus: "{{ item.vcpus }}"
+      memory: "{{ item.memory }}"
+      disk: "{{ item.disk }}"
+      status: "{{ item.status }}"
+      tags: "{{ (common_tags + (item.tags | default([]))) | unique }}"
+      description: "{{ item.description if item.description is defined and item.description else omit }}"
+      comments: "{{ item.comments if item.comments is defined and item.comments else omit }}"
+      serial: "{{ item.serial if item.serial is defined and item.serial else omit }}"
+      config_template: "{{ item.config_template if item.config_template is defined and item.config_template else omit }}"
+      primary_ip4: "{{ item.primary_ip4 if item.primary_ip4 is defined and item.primary_ip4 else omit }}"
+      primary_ip6: "{{ item.primary_ip6 if item.primary_ip6 is defined and item.primary_ip6 else omit }}"
+      custom_fields: "{{ item.custom_fields | combine(item.custom_fields | default({})) }}"
+  loop: "{{ vms }}"
+  loop_control:
+    label: "{{ item.name }}"

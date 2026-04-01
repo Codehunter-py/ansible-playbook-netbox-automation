@@ -1,0 +1,60 @@
+---
+datacenter_location: us-east1
+
+common_tags:
+  - ansible
+  - prometheus
+vms:
+  - name: "{{ datacenter_location }}-vm01"
+    dc: "{{ datacenter_location }}"
+    vcpus: 4
+    memory: 8000
+    disk: 60000
+    tenant: infrastructure
+    virtual_machine_role: "repository_server"
+    platform: "Rocky_Linux_64bit"
+    status: planned
+    description: ""
+    comments: ""
+    serial: ""
+    config_template: ""
+    primary_ip4: ""
+    primary_ip6: ""
+    tags:
+      - docker
+    # custom_fields:
+    #   dhcp: false
+    #   IT-Service: ""
+    #   sensitive_data: true
+    #   vmware_template:
+    #   backup_process: 
+    #   console_description: 
+    #   tier: prod
+    #   Public_Service: Infrastructure
+
+  - name: "{{ datacenter_location }}-vm02"
+    dc: "{{ datacenter_location }}"
+    vcpus: 4
+    memory: 12000
+    disk: 60000
+    tenant: infrastructure
+    virtual_machine_role: "Server"
+    platform: "Rocky_Linux_64bit"
+    status: planned
+    description: ""
+    comments: ""
+    serial: ""
+    config_template: ""
+    primary_ip4: ""
+    primary_ip6: ""
+    tags:
+      - docker
+    # custom_fields:
+    #   dhcp: false
+    #   IT-Service: ""
+    #   sensitive_data: true
+    #   vmware_template: 
+    #   backup_process: 
+    #   console_description: 
+    #   tier: prod
+    #   Public_Service: "DevOps"

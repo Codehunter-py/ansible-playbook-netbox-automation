@@ -1,0 +1,23 @@
+---
+- name: Create services in NetBox
+  netbox.netbox.netbox_service:
+    netbox_url: "{{ netbox_url }}"
+    validate_certs: false
+    netbox_token: "{{ token }}"
+    state: present
+    data:
+      virtual_machine: "{{ item.virtual_machine }}"
+      name: "{{ item.name }}"
+      ports: "{{ item.ports | map('int') | list }}"
+      protocol: "{{ item.protocol }}"
+      description: "{{ item.description }}"
+      ipaddresses: >-
+        {{ item.ipaddresses
+            if (item.ipaddresses is defined and (item.ipaddresses | length > 0))
+            else omit }}
+
+      tags: "{{ item.tags | default([]) }}"
+
+  loop: "{{ netbox_services }}"
+  loop_control:
+    label: "{{ item.name }}"

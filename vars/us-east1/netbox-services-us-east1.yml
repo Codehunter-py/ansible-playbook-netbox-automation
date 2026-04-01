@@ -1,0 +1,88 @@
+---
+datacenter_location: us-east1
+
+netbox_services:
+  - virtual_machine: "{{ datacenter_location }}-vm01"
+    name: node_exporter
+    ports: 
+    - 9100
+    protocol: TCP
+    ipaddresses: ""
+    description: "Prometheus Node Exporter"
+
+  - virtual_machine: "{{ datacenter_location }}-vm01"
+    name: dockerd
+    ports: [9323, 2377, 7946]
+    protocol: TCP
+    ipaddresses: ""
+    description: ""
+
+  - virtual_machine: "{{ datacenter_location }}-vm01"
+    name: docker-proxy
+    ports: [80, 443]
+    protocol: TCP
+    ipaddresses: ""
+    description: ""
+
+  - virtual_machine: "{{ datacenter_location }}-vm01"
+    name: sshd
+    ports: 
+    - 22
+    protocol: TCP
+    ipaddresses: ""
+    description: "ssh server"
+
+  - virtual_machine: "{{ datacenter_location }}-vm01"
+    name: postfix
+    ports: 
+    - 25
+    protocol: TCP
+    ipaddresses: ""
+    description: "Mail delivery service"
+
+  - virtual_machine: "{{ datacenter_location }}-vm01"
+    name: chronyd
+    ports: 
+    - 323
+    protocol: TCP
+    ipaddresses: ""
+    description: "Time synchronization"
+
+  - virtual_machine: "{{ datacenter_location }}-vm02"
+    name: node_exporter
+    ports: 
+    - 9100
+    protocol: TCP
+    ipaddresses: ""
+    description: "Prometheus Node Exporter"
+
+  - virtual_machine: "{{ datacenter_location }}-vm02"
+    name: sshd
+    ports: 
+    - 22
+    protocol: TCP
+    ipaddresses: ""
+    description: "ssh server"
+
+  - virtual_machine: "{{ datacenter_location }}-vm02"
+    name: postfix
+    ports: 
+    - 25
+    protocol: TCP
+    ipaddresses: ""
+    description: "Mail delivery service"
+
+  - virtual_machine: "{{ datacenter_location }}-vm02"
+    name: dockerd
+    ports: 
+    - 9323
+    protocol: TCP
+    ipaddresses: ""
+    description: ""
+
+  - virtual_machine: "{{ datacenter_location }}-vm02"
+    name: docker-proxy
+    ports: [80, 443, 8080]
+    protocol: TCP
+    ipaddresses: ""
+    description: ""

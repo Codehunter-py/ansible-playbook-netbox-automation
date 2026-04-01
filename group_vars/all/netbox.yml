@@ -1,0 +1,5 @@
+# encrypted access token goes here or vault
+# token: !vault |
+ # $ANSIBLE_VAULT;1.1;AES256
+
+netbox_url: https://example.local.com

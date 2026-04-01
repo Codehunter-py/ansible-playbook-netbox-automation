@@ -1,0 +1,16 @@
+---
+- name: NetBox full provisioning (VMs + Services)
+  connection: local
+  hosts: localhost
+  gather_facts: false
+
+  vars_files:
+    - vars/us-east1/netbox-services-us-east1.yml
+    - vars/us-east1/netbox-vms-us-east1.yml
+
+  tasks:
+    - name: Provision VMs in NetBox
+      ansible.builtin.import_tasks: tasks/netbox_create_vms.yml
+
+    - name: Provision Services in NetBox
+      ansible.builtin.import_tasks: tasks/netbox_create_services.yml
