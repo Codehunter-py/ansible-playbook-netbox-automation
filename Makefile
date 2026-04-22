@@ -5,6 +5,7 @@
 COLLECTIONS_PATH=collections
 PLAYBOOK=playbook.yml
 VAULT_FILE=$(HOME)/.secretfile
+extras?=
 
 # Install collections
 install:
@@ -12,7 +13,7 @@ install:
 
 # Run playbook
 run:
-	ansible-playbook $(PLAYBOOK) --vault-password-file=$(VAULT_FILE)
+	ansible-playbook $(PLAYBOOK) --vault-password-file=$(VAULT_FILE) $(extras)
 
 # Full run (install + execute)
 all: install run

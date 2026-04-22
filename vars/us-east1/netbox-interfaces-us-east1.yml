@@ -1,0 +1,9 @@
+---
+datacenter_location: us-east1
+
+netbox_interfaces:
+  - virtual_machine: "{{ datacenter_location }}-prod-infra-nexus01"
+    name: eth0
+
+  - virtual_machine: "{{ datacenter_location }}-prod-infra-nexus02"
+    name: eth0

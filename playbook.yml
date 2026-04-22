@@ -5,6 +5,7 @@
   gather_facts: false
 
   vars_files:
+    - vars/us-east1/netbox-interfaces-east1.yml
     - vars/us-east1/netbox-services-us-east1.yml
     - vars/us-east1/netbox-vms-us-east1.yml
 
@@ -14,3 +15,7 @@
 
     - name: Provision Services in NetBox
       ansible.builtin.import_tasks: tasks/netbox_create_services.yml
+    
+    - name: Provision Interfaces in NetBox
+      ansible.builtin.import_tasks: tasks/netbox_create_interfaces.yml
+      tags: interfaces

@@ -3,7 +3,7 @@
 This repository provisions virtual machines and services in NetBox using Ansible.
 
 It supports:
-- Bulk VM and Services creation via looping
+- Bulk VM, Services and Interfaces creation via looping
 - NetBox API integration
 - Ansible Vault for secrets
 - Makefile-based execution
@@ -24,6 +24,7 @@ It supports:
 ├── README.md
 ├── requirements.yml
 ├── tasks
+│   ├── netbox_create_interfaces.yml
 │   ├── netbox_create_services.yml
 │   └── netbox_create_vms.yml
 └── vars
@@ -66,7 +67,8 @@ All VM definitions are stored in folder:
 Example:
 ```yml
 
-datacenter_location: fra1
+datacenter_location: us-east1
+
 vms:
   - name: "{{ datacenter_location }}-prod-infra-nexus01"
     vcpus: 4
@@ -81,6 +83,10 @@ netbox_services:
     protocol: TCP
     ipaddresses: ""
     description: "Prometheus Node Exporter"
+
+netbox_interfaces:
+  - virtual_machine: "{{ datacenter_location }}-prod-infra-nexus01"
+    name: eth0
 ```
 ---
 
@@ -97,6 +103,10 @@ Vault password file:
 ### Using Make
 
 `make run`
+
+Or run with tags for example: 
+
+`make run extras='--tags interfaces'`
 
 ### Manual execution
 ```bash
@@ -138,13 +148,15 @@ make clean     # Remove collections
 
 ## What This Playbook Does
 
-For each VM in vars/fra1.yml:
+For each VM in vars/us-east1/:
 
 - Creates VM in NetBox
 - Assigns CPU, memory, disk
 - Applies tags
 - Sets custom fields
 - Optionally assigns IPs and metadata
+- Creates services
+- Creates interfaces
 
 All operations are idempotent.
 

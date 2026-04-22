@@ -1,0 +1,15 @@
+---
+- name: Create interface within NetBox with only required information
+  netbox.netbox.netbox_vm_interface:
+    netbox_url: "{{ url }}"
+    validate_certs: false
+    netbox_token: "{{ token }}"
+    state: present
+    data:
+      virtual_machine: "{{ item.virtual_machine }}"
+      name: "{{ item.name }}"
+      tags: "{{ item.tags | default([]) }}"
+      enabled: true
+  loop: "{{ netbox_interfaces }}"
+  loop_control:
+    label: "{{ item.name }}"
